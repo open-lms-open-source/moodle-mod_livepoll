@@ -31,7 +31,16 @@ define(["jquery", "core/log", "mod_livepoll/barchart-result-lazy"],
             BarChartResult.call(this);
             this._initialized = false;
             this._chartType = "polarArea";
-            this._options = {};
+            this._options = {
+                scales: {
+                    r: {
+                        ticks: {
+                            // Draw the scale numbers above the data, otherwise the areas cover them.
+                            z: 1
+                        }
+                    }
+                }
+            };
             return (this);
         }
 
